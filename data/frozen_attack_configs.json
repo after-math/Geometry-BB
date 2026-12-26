@@ -1,0 +1,156 @@
+{
+  "seed": 42,
+  "FP32_online": true,
+  "scalar_input_VJP_cost": 1,
+  "per_image_FW_cost": 1,
+  "batch_size": 1,
+  "pixel_box": [
+    0.0,
+    1.0
+  ],
+  "norm": "raw_pixel_L2",
+  "untargeted_success": "full_model_argmax_not_true_label",
+  "independent_budgets": [
+    100,
+    200
+  ],
+  "M00": {
+    "source": "frozen F07 E02",
+    "new_hyperparameter_configurations": 0,
+    "native_FAB_updates_before_one_refresh": 5,
+    "candidate_k": 2,
+    "candidates": [
+      "current",
+      "highest_wrong_logit_excluding_true_and_current"
+    ],
+    "score": "original_source_anchored_box_halfspace_V",
+    "candidate_VJP_accounting": "each scalar VJP charged",
+    "prefix_cap": 40,
+    "seed": "best legally paid FP32 prefix success; no offline feedback",
+    "BB_local_class": "highest wrong seed logit",
+    "BB_schedule": {
+      "steps": 1000,
+      "lr": 0.001,
+      "lr_decay": 0.5,
+      "lr_num_decay": 20,
+      "decay_interval": 50,
+      "momentum": 0.8,
+      "overshoot": 1.1,
+      "binary_search_steps": 0
+    },
+    "main_cap": "B-3",
+    "final_search": "unchanged at most3 paid secant/midpoint FW",
+    "no_seed": "unchanged continuous FAB fallback"
+  },
+  "M01": {
+    "source": "pinned Foolbox L2BrendelBethgeAttack; unchanged Phase5 initializer",
+    "initialization": "paid official targeted FAB target_class2;20scalarVJPs cap;33point grid with cached paid endpoints+10 bisections",
+    "steps": 1000,
+    "lr": 0.001,
+    "lr_decay": 0.5,
+    "lr_num_decay": 20,
+    "momentum": 0.8,
+    "overshoot": 1.1,
+    "binary_search_steps": 0,
+    "truncate_at_total_budget": true,
+    "local_competitor": "native dynamic best-other"
+  },
+  "M02": {
+    "source": "same pinned BB mathematics; budget-proportional adaptation of frozen Phase5 B200 initializer",
+    "initialization": {
+      "B100": {
+        "FAB_scalar_VJP_cap": 10,
+        "radial_grid_points": 17,
+        "bisection_steps": 5
+      },
+      "B200": {
+        "FAB_scalar_VJP_cap": 20,
+        "radial_grid_points": 33,
+        "bisection_steps": 10
+      },
+      "rule": "scale original initialization integer effort by B/200; BB core unchanged, independent paid calls"
+    },
+    "steps": "floor((B-paid_initialization_cost-2)/2)",
+    "lr": 0.001,
+    "lr_decay": 0.5,
+    "lr_num_decay": 20,
+    "momentum": 0.8,
+    "overshoot": 1.1,
+    "binary_search_steps": 0,
+    "local_competitor": "native dynamic best-other",
+    "configurations_tried": 2,
+    "correction_reason": "inherited B200 initializer could not complete under B100; independent development correction, no formal performance data"
+  },
+  "M03": {
+    "source": "pinned author adv_lib augmented_lagrangian.py",
+    "num_steps": "floor((B-1)/2)",
+    "distance": "l2",
+    "init_lr_distance": 0.1,
+    "alpha": 0.5,
+    "other_parameters": "unchanged pinned author defaults",
+    "configurations_tried": 1
+  },
+  "M04": {
+    "source": "pinned author FMN L2 implementation",
+    "steps": "floor((B-1)/2)",
+    "max_stepsize": 1.0,
+    "min_stepsize": 0.01,
+    "gamma": 0.05,
+    "restarts": 0,
+    "other_parameters": "unchanged pinned author defaults",
+    "configurations_tried": 1
+  },
+  "M05": {
+    "source": "pinned SuperDeepFool author implementation",
+    "steps": 100,
+    "overshoot": 0.02,
+    "search_iter": 10,
+    "l_norm": "L2",
+    "Jacobian": "author sequential all-class input VJPs; each separately charged; incomplete scan cannot yield a free update",
+    "pixel_box_adapter": "same historical Phase13 per-update clamp",
+    "configurations_tried": 1
+  },
+  "M06": {
+    "source": "official pinned AutoAttack FABAttack_PT targeted L2",
+    "targets": "descending clean wrong-logit ranks2 through min(10,C)",
+    "n_restarts": 1,
+    "random_start": false,
+    "eps": 100.0,
+    "total_update_quotas": "floor((B-1-2*n_targets)/3); distribute evenly with earlier ranks receiving remainder",
+    "each_target_minimum_cost": "2+3*quota",
+    "evaluation": "untargeted full classifier",
+    "configurations_tried": 1
+  },
+  "mechanisms": {
+    "A00": "logit; original current retention on tie",
+    "A01": "original D=abs(h)/(1e-12+norm(g)) including original feasibility/tie behavior",
+    "A02": "source anchored unboxed U=max(-h-g dot(x0-x),0)^2/(2 norm(g)^2), using original chooser feasibility/ties",
+    "A03": "unchanged original boxed score",
+    "matched_information": "same actual two scalar input gradients for all four scorers; Logit intrinsic scoring0VJP, selected native update still needs1VJP",
+    "decision_interventions_only": true
+  },
+  "K_diagnostic": {
+    "K": [
+      2,
+      5,
+      10,
+      20
+    ],
+    "candidate_order": "original current/alternative pair, then remaining descending wrong logits",
+    "coverage_budget": 100,
+    "coverage_candidate_k": 20,
+    "coverage_cost_scope": "each of20 forced future branches has total logicalB100 including all20 decision VJPs; smaller nested sets derived without refunding common20-candidate acquisition cost",
+    "fixed_total_budget": 100,
+    "fixed_total_cost": "all K scalarVJPs charged, remaining prefix/local budget reduced",
+    "K2_reuses_main": true,
+    "K20_selected_branch_reuse": "only exactly matching selected coverage branch, proven by sole force-override identity"
+  },
+  "return_pool": "all strict FP32 paid-history records plus legally paid native returns",
+  "offline_FP64": {
+    "same_effective_parameters": true,
+    "same_FP32_pixel_bits_cast_to_FP64": true,
+    "cudnn": false,
+    "scope": "all unique paid FP32-success points, covering every primary prefix pool member; auxiliary all-paid result separately labeled",
+    "feedback": false
+  }
+}

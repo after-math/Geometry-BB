@@ -1,0 +1,71 @@
+{
+  "seed": 42,
+  "paired_bootstrap": 5000,
+  "paired_two_sided_sign_permutation": 20000,
+  "confidence": 0.95,
+  "primary": "independent B100 mean min(stable_r,E_m)/E_m; failure r=infinity",
+  "secondary_B200_separate": true,
+  "Holm_families": {
+    "main_B100": 30,
+    "main_B200": 30,
+    "scorer_B100": 9,
+    "scorer_B200": 9,
+    "dual_selection_accuracy_each_budget": 9,
+    "dual_selection_regret_each_budget": 9,
+    "dual_quality_propagation_each_budget": 27,
+    "quality_propagation_each_budget": 90,
+    "timing_actual_runtime_each_budget": 25,
+    "timing_quality_truncated_each_budget": 75
+  },
+  "main_contrasts": [
+    "M00-M01",
+    "M00-M02",
+    "M00-M03",
+    "M00-M04",
+    "M00-M05",
+    "M00-M06"
+  ],
+  "mechanism_contrasts": [
+    "A03-A00",
+    "A03-A01",
+    "A03-A02"
+  ],
+  "missing_p_value": 1.0,
+  "missing_comparison_kept_in_family": true,
+  "continuous_distance": "common stable success only, explicit paired denominator",
+  "failure_aware_denominator": "all clean-correct eligible images",
+  "strict_WLT": "stable distances with failures infinity; two failures tie",
+  "tolerant_WLT": {
+    "absolute": 1e-06,
+    "relative": 0.0001,
+    "rule": "abs(delta)<=max(abs_tol,rel_tol*max(abs(r0),abs(r1))) for finite pair; both failures tie"
+  },
+  "McNemar": "two-sided exact binomial on discordant stable-success outcomes",
+  "reference_methods": [
+    "M01",
+    "M03",
+    "M04"
+  ],
+  "reference_budget": 2000,
+  "Geometry_excluded_from_reference": true,
+  "reference_missing": "explicit; no method substitution, valid-reference denominator reported",
+  "quality_gamma": [
+    1.05,
+    1.1,
+    1.2
+  ],
+  "robustness_threshold_grid": "201 equally spaced nodes from0 through independently calibrated E_m, plus complete empirical step function",
+  "dual_quality_reference": "diagnostic-only minimum stable distance of the same two forced B200 branches; named DUAL_B200_EMPIRICAL_BRANCH_REFERENCE, separate from Experiment2 baseline reference, missing if both branches fail; no online feedback",
+  "diagnostic_true_cost_tie": {
+    "absolute": 1e-10,
+    "relative": 1e-06,
+    "regret": "raw mathematical cost difference retained, even within numerical tie tolerance"
+  },
+  "propagation_quality_failure_truncated_cost": "nominal logical budget; actual executed propagation separately retained",
+  "time_quality_failure_truncated_cost": "frozen independent-development model time horizon; actual completed runtime separately retained",
+  "gradient_quality_failure_truncated_cost": "nominal logical total-propagation budget B as conservative VJP horizon; actual paid VJP count separately retained",
+  "runtime_prefix": "RETROSPECTIVE_COMPLETED_EVENT_TIME_PREFIX; real timestamps and availability, no time interpolation from total cost",
+  "runtime_randomization": "seed42 random model blocks and random interleaving of image/method/budget within each model; exactly one attack process",
+  "candidate_ranking": "two candidates: selection accuracy and regret, no Spearman; K>=5 within-image Spearman with explicit constant/missing status",
+  "cross_model": "descriptive model-relative macro averages only; no pooled raw L2 and no independent-image inference from shared standard/robust raw images"
+}

@@ -1,0 +1,84 @@
+{
+  "models": {
+    "D00": {
+      "status": "PASS",
+      "E_m": 2.502263513909588,
+      "raw_development_N": 50,
+      "clean_correct_N": 50,
+      "valid_reference_N": 50,
+      "reference_coverage": 1.0,
+      "quantile": 0.95,
+      "multiplier": 1.2,
+      "minimum_valid_N": 10,
+      "minimum_reference_coverage": 0.8,
+      "reason": null
+    },
+    "D01": {
+      "status": "PASS",
+      "E_m": 0.25481634292488714,
+      "raw_development_N": 50,
+      "clean_correct_N": 50,
+      "valid_reference_N": 50,
+      "reference_coverage": 1.0,
+      "quantile": 0.95,
+      "multiplier": 1.2,
+      "minimum_valid_N": 10,
+      "minimum_reference_coverage": 0.8,
+      "reason": null
+    },
+    "D02": {
+      "status": "PASS",
+      "E_m": 2.3645185189029467,
+      "raw_development_N": 50,
+      "clean_correct_N": 50,
+      "valid_reference_N": 50,
+      "reference_coverage": 1.0,
+      "quantile": 0.95,
+      "multiplier": 1.2,
+      "minimum_valid_N": 10,
+      "minimum_reference_coverage": 0.8,
+      "reason": null
+    },
+    "D03": {
+      "status": "PASS",
+      "E_m": 0.2985969091392615,
+      "raw_development_N": 50,
+      "clean_correct_N": 41,
+      "valid_reference_N": 41,
+      "reference_coverage": 1.0,
+      "quantile": 0.95,
+      "multiplier": 1.2,
+      "minimum_valid_N": 10,
+      "minimum_reference_coverage": 0.8,
+      "reason": null
+    },
+    "D04": {
+      "status": "PASS",
+      "E_m": 12.074890046471479,
+      "raw_development_N": 50,
+      "clean_correct_N": 32,
+      "valid_reference_N": 32,
+      "reference_coverage": 1.0,
+      "quantile": 0.95,
+      "multiplier": 1.2,
+      "minimum_valid_N": 10,
+      "minimum_reference_coverage": 0.8,
+      "reason": null
+    },
+    "G-D00": {
+      "status": "PASS",
+      "E_m": 0.19621616512629772,
+      "raw_development_N": 50,
+      "clean_correct_N": 50,
+      "valid_reference_N": 50,
+      "reference_coverage": 1.0,
+      "quantile": 0.95,
+      "multiplier": 1.2,
+      "minimum_valid_N": 10,
+      "minimum_reference_coverage": 0.8,
+      "reason": null
+    }
+  },
+  "selection_before_formal_attack": true,
+  "Geometry_in_reference": false
+}
